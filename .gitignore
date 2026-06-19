@@ -6,8 +6,6 @@ obj/
 *.suo
 .vscode/
 
-# EF Core
-Migrations/
 
 # Secrets — NEVER commit
 .env
