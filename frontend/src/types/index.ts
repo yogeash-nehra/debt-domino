@@ -92,3 +92,61 @@ export interface Payment {
   balanceAfter: number
   notes?: string
 }
+
+// ─── Scenario types ───────────────────────────────────────────────────────────
+
+export interface ScenarioDebt {
+  id: string
+  name: string
+  balance: number
+  annualRate: number
+  minimumPayment: number
+  sortOrder?: number
+}
+
+export interface StrategySummary {
+  strategy: string
+  months: number
+  debtFreeDate: string
+  totalInterest: number
+  interestSavedVsMinimums: number
+}
+
+export interface CompareResult {
+  avalanche: StrategySummary
+  snowball: StrategySummary
+  minimumsOnly: StrategySummary
+}
+
+export interface LumpSumOption {
+  debtId: string
+  debtName: string
+  interestSaved: number
+  monthsSaved: number
+}
+
+export interface LumpSumResult {
+  lumpSum: number
+  baselineTotalInterest: number
+  baselineMonths: number
+  options: LumpSumOption[]
+}
+
+export interface WhatIfResult {
+  beforeTotalInterest: number
+  afterTotalInterest: number
+  interestSaved: number
+  monthsSaved: number
+  newDebtFreeDate: string
+}
+
+export interface BalanceTransferResult {
+  transferFee: number
+  newBalance: number
+  beforeTotalInterest: number
+  afterTotalInterest: number
+  netSaving: number
+  worthIt: boolean
+  monthsSaved: number
+  newDebtFreeDate: string
+}

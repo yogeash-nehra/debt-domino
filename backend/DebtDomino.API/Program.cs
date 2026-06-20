@@ -72,6 +72,7 @@ using (var scope = app.Services.CreateScope())
 app.MapAuthEndpoints();
 app.MapDebtEndpoints();
 app.MapPlanEndpoints();
+app.MapScenarioEndpoints();
 app.MapDashboardEndpoints();
 app.MapPaymentEndpoints();
 
