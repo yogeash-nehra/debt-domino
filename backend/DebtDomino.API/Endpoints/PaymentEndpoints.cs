@@ -70,7 +70,8 @@ public static class PaymentEndpoints
 
         db.Payments.Add(payment);
         await db.SaveChangesAsync();
-        return Results.Created($"/api/payments/{payment.Id}", payment);
+        return Results.Created($"/api/payments/{payment.Id}",
+            new { payment.Id, payment.Amount, payment.PaymentDate, payment.Principal, payment.Interest, payment.BalanceAfter, payment.Notes });
     }
 
     private static async Task<IResult> DeletePayment(Guid id, ClaimsPrincipal user, AppDbContext db)
