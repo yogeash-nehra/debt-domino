@@ -114,7 +114,7 @@ export function StrategyCompare({ debts, extraMonthlyPayment }: Props) {
           <LineChart data={chartData} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
             <XAxis dataKey="month" tick={{ fontSize: 11 }} tickFormatter={v => `${v}mo`} interval={Math.floor(worstMonths / 6)} />
             <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `£${(v / 1000).toFixed(0)}k`} width={48} />
-            <Tooltip formatter={(v: number) => fmt(v)} labelFormatter={l => `Month ${l}`} />
+            <Tooltip formatter={v => fmt(Number(v))} labelFormatter={l => `Month ${l}`} />
             <Legend formatter={k => LABELS[k as keyof typeof LABELS]} />
             {strategies.map(({ key }) => (
               <Line key={key} type="monotone" dataKey={key} stroke={COLORS[key]}
